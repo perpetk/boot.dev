@@ -1,3 +1,4 @@
+import argparse
 import os
 
 from dotenv import load_dotenv
@@ -9,6 +10,7 @@ def main():
     load_dotenv()
     api_key = os.environ.get("OPENROUTER_API_KEY")
 
+
     if not api_key:
         raise RuntimeError("No API Key found. Please, add a valid API Key.")
 
@@ -17,17 +19,17 @@ def main():
         api_key=api_key,
     )
 
+    parser = argparse.ArgumentParser(description='Chatbot')
+    parser.add_argument("user_prompt", type=str, help="User prompt")
+    args = parser.parse_args()
     response = client.chat.completions.create(
         model="openrouter/free",
         messages=[
             {
                 "role": "user",
-                "content": "which model are you?"
+                "content": args.user_prompt
             },
-            {
-                "role": "user",
-                "content": "Why is Boot.dev such a great place to learn backend development? Use one paragraph maximum."
-            }
+
         ]
     )
 
